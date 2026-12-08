@@ -1,0 +1,4 @@
+/* Entrada de Tailwind: se compila a css/tailwind.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

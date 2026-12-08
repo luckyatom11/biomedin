@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioMedin - Módulo Recepción (Prototipo)</title>
+
+<!-- Tailwind CSS compilado en local (ver tailwind.config.js y npm run css:build) -->
+<link rel="stylesheet" href="css/tailwind.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Estilos propios -->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<!-- ============================================================ -->
+<!-- AVISOS FLOTANTES (éxito / advertencia)                       -->
+<!-- ============================================================ -->
+<div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:top-6 sm:right-6 z-[60] flex flex-col gap-3 pointer-events-none sm:w-96" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============================================================ -->
+<!-- SCREEN 1: LOGIN (exact original content)                    -->
+<!-- ============================================================ -->
+<div id="screen-login" class="screen active">
+<div class="min-h-screen flex flex-col items-center justify-center p-4">
+<main class="w-full max-w-lg">
+<div class="bg-white rounded-custom shadow-2xl border border-brand-border overflow-hidden login-gradient-border">
+<div class="p-8 md:p-12">
+<div class="text-center mb-10"><div class="flex justify-center mb-6"><img alt="BioMedin Logo" class="h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeyOnhncgfDLf0pu7Z0y0pZrMG5VeMVNZDDv3pu6a8NzXRVpGRDV2bOpGSLiA0N2_h9xL-To2sZpaKt0mo3V_mAa8hA-talSdyNFYNZsQqhd14nWLYsCmDkxvEmxfBnlqxKK8oyY3G3H5z6jW9lL_GQCCEGTmtZnfCTqcYjOJT2UHuut1VJEonae9SM8cj6O1qXBvW9MDnU492a4oh0IJrz6MxlGlT8hn8uKpstsUhc5kPzQ72A3GiIuea89LdBTgrTw"></div>
+<h1 class="text-3xl font-bold text-brand-primary mb-2">Bienvenido</h1>
+<p class="text-gray-500">Ingrese sus credenciales de acceso</p>
+</div>
+<form onsubmit="event.preventDefault(); iniciarSesion();">
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-1" for="user">Usuario:</label>
+<input class="w-full px-4 py-3 border border-gray-300 rounded-custom focus:ring-2 focus:ring-brand-secondary focus:border-brand-secondary outline-none transition-all" id="user" name="user" placeholder="ej. amartinez" required="" type="text">
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-1" for="password">Contraseña:</label>
+<input class="w-full px-4 py-3 border border-gray-300 rounded-custom focus:ring-2 focus:ring-brand-secondary focus:border-brand-secondary outline-none transition-all" id="password" name="password" placeholder="••••••••" required="" type="password">
+</div>
+<div class="pt-4">
+<button class="w-full text-white font-bold py-3 px-6 rounded-custom shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group bg-[#40c1ac] hover:bg-[#34a08e]" type="submit">
+<span>Iniciar Sesión</span>
+<svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</form>
+
+
+<div class="mt-8 text-center">
+</div>
+</div>
+</div>
+<div class="mt-8 text-center text-xs text-gray-400">&copy; 2026 BioMedin Laboratorios. Confianza a toda prueba.</div>
+</main>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN 2: DASHBOARD (exact original content)                -->
+<!-- ============================================================ -->
+<div id="screen-dashboard" class="screen">
+<div class="sidebar-overlay" onclick="toggleMenu('dashboard')"></div>
+<div class="main-wrapper">
+<aside class="sidebar bg-white border-r border-slate-200 flex flex-col h-screen sticky top-0 overflow-y-auto">
+<div class="p-6 border-b border-slate-100 flex items-center justify-center">
+<img alt="BioMedin Logo" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWI3BsYhqsW1Jz2iy_bymBO1Lde0sqQnutY0U_V3ZU0iPvU9qFvlvDp59mRxT_dDWV4Ko4hCu7K6sg2w8sJhRIpJuPOZEmjsdeas_yLyfUR8XOlBMNSgXMYZzlm6ocaswIp_faJb-ay1_vNz6umRPOIDjzigZ0Pu3gNp2KhhsO1_l1_oA4IWBSDSui3d-4C8I2mc0H-SoKBUitXTky6PlIQJJDPJq-CMeFtPIO06YvdTWEnm-v0IQS-_bFVohSctnHzw">
+</div>
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-white rounded-lg font-semibold transition-colors border shadow-sm" href="#" style="background-color: rgb(0, 150, 136); border-color: rgb(0, 150, 136);">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Inicio</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-biomedin-teal rounded-lg font-medium transition-colors" href="#" onclick="event.preventDefault(); showScreen('registro');">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+Añadir Paciente</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-biomedin-teal rounded-lg font-medium transition-colors" href="#" onclick="event.preventDefault(); showScreen('analisis');">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Análisis Clínicos</a>
+</nav>
+<div class="p-4 border-t border-slate-100">
+<button class="flex items-center gap-3 w-full p-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors" onclick="cerrarSesion()">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</aside>
+<div class="content-area">
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-10">
+<div class="flex items-center gap-8">
+<button class="hamburger" onclick="toggleMenu('dashboard')" aria-label="Men\u00fa">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></svg>
+</button>
+<div class="flex flex-col" id="sucursal-info-dashboard">
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Sucursal</span>
+<span class="text-sm font-semibold text-slate-700" id="lbl-sucursal-dashboard">Sucursal Central - CDMX</span>
+</div>
+<div class="flex-col hidden" id="sel-sucursal-dashboard"></div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex flex-col text-right">
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider" id="lbl-rol-dashboard">Recepcionista</span>
+<span class="text-sm font-semibold text-slate-700" id="lbl-usuario-dashboard">Ana Karen Martínez</span>
+</div>
+<div class="flex items-center gap-4 border-l pl-6">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-200">
+<svg class="w-6 h-6 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+</div>
+</div>
+</div>
+</header>
+              <main class="p-8 flex-1">
+                <section class="mb-10 max-w-3xl mx-auto">
+                  <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                      <svg class="h-6 w-6 text-slate-400 group-focus-within:text-biomedin-teal transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <input id="search-dashboard" class="w-full pl-12 pr-4 py-4 rounded-full border border-slate-300 focus:border-biomedin-teal focus:ring-2 focus:ring-secondary-container transition-all text-lg shadow-sm outline-none" placeholder="Buscador de pacientes" type="text" oninput="filtrarDashboard(this.value)">
+                  </div>
+                </section>
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+<div class="table-wrap">
+<table class="w-full text-left border-collapse">
+<thead class="uppercase text-xs font-bold border-b border-slate-200 bg-biomedin-blue text-white">
+                      <tr>
+                        <th class="px-6 py-4">Fecha</th>
+                        <th class="px-6 py-4">Nombre Cliente</th>
+                        <th class="px-6 py-4">Estudio</th>
+                        <th class="px-6 py-4">Doctor</th>
+                        <th class="px-6 py-4">Entrega</th>
+                        <th class="px-6 py-4 text-center">Opciones</th>
+                        <th class="px-6 py-4">Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100" id="tabla-ordenes-body"></tbody>
+</table>
+</div>
+<footer class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-center">
+                    <nav class="flex items-center gap-1">
+                      <button id="pagin-primera" class="p-2 text-slate-400 hover:text-biomedin-teal disabled:opacity-30" onclick="irAPaginaDashboard(1)"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 19l-7-7 7-7m8 14l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+                      <button id="pagin-anterior" class="p-2 text-slate-400 hover:text-biomedin-teal disabled:opacity-30" onclick="cambiarPaginaDashboard(-1)"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+                      <div id="pagin-info" class="px-4 py-1.5 bg-white border border-slate-200 rounded text-sm font-medium text-slate-600 mx-2">1 / 1</div>
+                      <button id="pagin-siguiente" class="p-2 text-slate-500 hover:text-biomedin-teal disabled:opacity-30 transition-colors" onclick="cambiarPaginaDashboard(1)"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+                      <button id="pagin-ultima" class="p-2 text-slate-500 hover:text-biomedin-teal disabled:opacity-30 transition-colors" onclick="irAPaginaDashboard(999999)"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M5 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
+                    </nav>
+                  </footer>
+                </section>
+              </main>
+</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN 3: REGISTRO PACIENTE (exact original content)        -->
+<!-- ============================================================ -->
+<div id="screen-registro" class="screen">
+<div class="sidebar-overlay" onclick="toggleMenu('registro')"></div>
+<div class="bg-gray-50 flex h-screen overflow-hidden">
+<aside class="sidebar w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0 overflow-y-auto">
+<div class="p-4 border-b border-gray-100 flex items-center justify-center">
+<img alt="BioMedin Logo" class="h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuJF0K_Kw8NmOFPCVCDuXzUOeF1F68vcH4ugW3-cTAtHws5UL0MsuDj7I9x1dgIA6lpe96A-7rNDEQug85Jed40L4NSvjpV4FibAtjPvvAie-O53wIjHZ4S39vkWq2XJyecjUYeo5VTwab_P7qE5EovsGkmOzyn9MQh9w4WjVNTuVO-CB4X2ZjL4cQiTTGKjRacz7NkcCkwzuT9LFWgdc6PIZPGEbvhGiYtlny3EPiZn717JfGltkdWjQe37MXotwWsw">
+</div>
+<nav class="flex-1 p-4 space-y-2">
+<a class="flex items-center gap-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" href="#" onclick="event.preventDefault(); showScreen('dashboard');">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Inicio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white rounded-lg font-semibold transition-colors bg-biomedin-teal" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-medium">Añadir Paciente</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" href="#" onclick="event.preventDefault(); showScreen('analisis');"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span>Análisis Clínicos</span></a>
+</nav>
+<div class="p-4 border-t border-gray-100">
+<button class="flex items-center gap-3 w-full p-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors" onclick="cerrarSesion()">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-10">
+<div class="flex items-center gap-8">
+<button class="hamburger" onclick="toggleMenu('registro')" aria-label="Men\u00fa">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></svg>
+</button>
+<div class="flex flex-col" id="sucursal-info-registro">
+<span class="text-xs text-gray-500 uppercase font-semibold">Sucursal</span>
+<span class="text-sm font-medium text-gray-900" id="lbl-sucursal-registro">Sucursal Central - CDMX</span>
+</div>
+<div class="flex-col hidden" id="sel-sucursal-registro"></div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex flex-col text-right">
+<span class="text-xs text-gray-500 uppercase font-semibold" id="lbl-rol-registro">Recepcionista</span>
+<span class="text-sm font-medium text-gray-900" id="lbl-usuario-registro">Ana Karen Martínez</span>
+</div>
+<div class="flex items-center gap-4 border-l pl-6">
+<div class="w-10 h-10 rounded-full bg-biomedin-teal-light flex items-center justify-center overflow-hidden border border-biomedin-teal/20">
+<svg class="w-6 h-6 text-biomedin-teal-dark" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-8">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-3xl font-bold text-gray-900 mb-8">Registro de Paciente</h1>
+<section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-1.5 h-6 bg-biomedin-teal rounded-full"></div>
+<h2 class="text-xl font-bold text-gray-800">Información Personal</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Nombre</label><input id="paciente-nombre" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="Ej. Juan Carlos" type="text"></div>
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Apellidos</label><input id="paciente-apellidos" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="Ej. Pérez García" type="text"></div>
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Fecha de Nacimiento</label><input id="fecha-nacimiento" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" type="date" required onchange="calcularEdad()"><p class="text-xs text-gray-500 mt-1">Obligatoria para calcular la edad en el PDF.</p></div>
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Edad <span class="text-gray-400 font-normal">(calculada)</span></label><input id="edad" class="w-full border-gray-300 rounded-lg shadow-sm bg-gray-100 text-gray-600 cursor-not-allowed focus:ring-0 focus:border-gray-300" placeholder="Se calcula con la fecha de nacimiento" type="text" readonly tabindex="-1" aria-readonly="true"><input id="edad-anios" type="hidden" value=""></div>
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Sexo</label><select id="paciente-sexo" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal"><option value="">Seleccionar...</option><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option></select></div>
+<div><label class="block text-sm font-semibold text-gray-700 mb-2">Número telefónico <span class="text-gray-400 font-normal">(opcional)</span></label><input id="paciente-telefono" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="5512345678" type="tel" maxlength="10"></div>
+<div class="md:col-span-2"><label class="block text-sm font-semibold text-gray-700 mb-2">Médico que ordena</label><input id="paciente-doctor" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="Ej. Dr. Carlos Méndez" type="text"></div>
+</div>
+</section>
+<section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-1.5 h-6 bg-biomedin-teal rounded-full"></div>
+<h2 class="text-xl font-bold text-gray-800">Análisis Clínicos</h2>
+<span id="indicador-perfiles" class="ml-auto text-[11px] font-semibold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">Perfiles: cargando...</span>
+</div>
+<div class="mb-8">
+<div class="relative mb-4">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-biomedin-teal focus:border-biomedin-teal sm:text-sm" id="search-registro" placeholder="Buscar análisis..." type="text" oninput="buscarAnalisis(this.value)">
+</div>
+<div class="border border-gray-100 rounded-lg divide-y divide-gray-100" id="search-results-registro"></div>
+</div>
+<div class="overflow-hidden border border-gray-200 rounded-lg mb-8">
+<div class="table-wrap">
+<table class="min-w-full divide-y divide-gray-200">
+<thead class="bg-biomedin-blue">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider">Análisis Clínico</th>
+<th class="px-6 py-3 text-right text-xs font-semibold text-white uppercase tracking-wider">Precio</th>
+<th class="px-6 py-3 text-right text-xs font-semibold text-white uppercase tracking-wider">Acción</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-gray-200" id="carrito-body">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-1.5 h-6 bg-biomedin-teal rounded-full"></div>
+<h2 class="text-xl font-bold text-gray-800">Entrega de Resultados</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2" for="tipo-entrega">Tipo de entrega</label>
+<select id="tipo-entrega" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal">
+<option value="">Seleccionar tipo de entrega...</option>
+<option>Impresos</option>
+<option>Digital</option>
+<option>Digital e impresos</option>
+</select>
+<p class="mt-2 text-xs text-gray-500">Digital: se envía por correo o WhatsApp. Impresos: el paciente recoge sus resultados en papel.</p>
+</div>
+</div>
+</section>
+<section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-1.5 h-6 bg-biomedin-teal rounded-full"></div>
+<h2 class="text-xl font-bold text-gray-800">Pago</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Total a pagar</label>
+<div class="bg-biomedin-teal-light border-2 border-biomedin-teal/20 rounded-lg px-6 py-2">
+<span class="text-2xl font-bold text-biomedin-blue" id="total-a-pagar">$0</span>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Forma de pago</label>
+<select id="tipo-pago" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal">
+<option value="">Seleccionar forma de pago...</option>
+<option>T. Crédito</option>
+<option>Efectivo</option>
+<option>T. Débito</option>
+<option>Transferencia</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Monto entregado por el cliente</label>
+<input id="monto-recibido" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="$0.00" type="number" min="0" step="0.01" oninput="pintarPago()">
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-end gap-6 border-t border-gray-100 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-gray-700">Cambio:</span>
+<span class="text-sm font-bold text-emerald-600" id="cambio">$0</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-gray-700">Saldo pendiente:</span>
+<span class="text-sm font-bold text-rose-600" id="saldo-pendiente">$0</span>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-12">
+<label class="block text-sm font-semibold text-gray-700 mb-3">Observaciones</label>
+<textarea id="paciente-observaciones" class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-biomedin-teal focus:border-biomedin-teal" placeholder="Notas adicionales sobre la toma de muestra o condiciones del paciente..." rows="4"></textarea>
+</section>
+<div class="flex justify-end gap-4 mb-12">
+<button class="px-8 py-3 bg-white border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition-all focus:ring-2 focus:ring-gray-200" onclick="showScreen('dashboard')">Cancelar</button>
+<button id="btn-guardar-orden" class="px-10 py-3 bg-biomedin-blue text-white rounded-lg font-bold shadow-md shadow-blue-900/20 hover:bg-biomedin-blue/90 transition-all focus:ring-4 focus:ring-biomedin-blue/10" onclick="confirmarGuardar()">Guardar</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN 4: ANALISIS CLINICOS (exact original content)       -->
+<!-- ============================================================ -->
+<div id="screen-analisis" class="screen">
+<div class="sidebar-overlay" onclick="toggleMenu('analisis')"></div>
+<div class="bg-surface font-sans text-slate-800 h-screen overflow-hidden flex">
+<aside class="sidebar w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0 overflow-y-auto">
+<div class="p-6">
+<div class="flex flex-col items-center justify-center gap-1">
+<img alt="BioMedin Laboratorios" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAbcZ0i8jcRsdz3DH8OZA1rTFK7pK6NbEjV4YBw9WC15squlVLcHrq8KyO-VjE7bqvPGnZYZ6YyWJox4_XT8mYqQAo9YYbY7gWu0owxXI-gwCf83Mbg3vgpbDSFqG2h4xEeJIjtShdoOsPeIj6FQmaWeIUGDNBympEO3vH0J_-97BUDVahNYn4SZDJqH8S2DC7F-h3maBlK9X3aUasht5S53gcvJgBLz1COAniUaKWHMS1d8lhnA5dXpdO2-t_mwQH8Q">
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors group" href="#" onclick="event.preventDefault(); showScreen('dashboard');">
+<svg class="h-5 w-5 text-gray-400 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-medium">Inicio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors group" href="#" onclick="event.preventDefault(); showScreen('registro');">
+<svg class="h-5 w-5 text-gray-400 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-medium">Añadir Paciente</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white rounded-lg font-semibold transition-colors bg-secondary" href="#"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="font-medium">Análisis Clínicos</span></a>
+</nav>
+<div class="p-4 border-t border-gray-100">
+<button class="flex items-center gap-3 w-full p-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors" onclick="cerrarSesion()">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-h-0 bg-surface">
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-10">
+<div class="flex gap-12">
+<button class="hamburger" onclick="toggleMenu('analisis')" aria-label="Men\u00fa">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></svg>
+</button>
+<div id="sucursal-info-analisis">
+<p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Sucursal</p>
+<div class="flex items-center gap-1">
+<span class="text-sm font-semibold text-gray-700" id="lbl-sucursal-analisis">Sucursal Central - CDMX</span>
+<svg class="h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex-col hidden" id="sel-sucursal-analisis"></div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider" id="lbl-rol-analisis">Recepcionista</p>
+<p class="text-sm font-semibold text-gray-700" id="lbl-usuario-analisis">Ana Karen Martínez</p>
+</div>
+<div class="flex items-center gap-4 pl-6 border-l border-gray-200">
+<button class="h-9 w-9 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<div class="p-8 flex-1 overflow-y-auto">
+<div class="max-w-7xl mx-auto">
+<div class="mb-8 flex items-center gap-3">
+<div class="w-1.5 h-8 bg-secondary rounded-full"></div>
+<h1 class="text-2xl font-bold text-primary tracking-tight">Catálogo de Análisis Clínicos</h1>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-6">
+<div class="relative max-w-2xl">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg focus:ring-secondary focus:border-secondary text-sm transition-all outline-none" id="search-analisis" placeholder="Buscar estudio por nombre..." type="text" oninput="filtrarAnalisis(this.value)">
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+<div class="table-wrap">
+<table class="w-full text-left border-collapse" id="catalog-table">
+<thead class="border-b border-emerald-100 bg-primary">
+<tr>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-white">Prueba</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-white">Nombre Estudio</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-white">Tipo Muestra</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-center text-white">Días Entrega</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-right text-white">Precio</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-white">Observaciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100" id="tabla-analisis-body">
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+<span class="text-xs text-gray-500 font-medium" id="analisis-info">Cargando...</span>
+<div class="flex items-center gap-2">
+<button id="analisis-primera" class="p-1 rounded hover:bg-secondary/20 text-primary transition-colors" onclick="cambiarPaginaAnalisis(-100)" disabled>
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</button>
+<button id="analisis-anterior" class="p-1 rounded hover:bg-secondary/20 text-primary transition-colors" onclick="cambiarPaginaAnalisis(-1)" disabled>
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</button>
+<div class="flex items-center gap-1">
+<span class="text-xs text-gray-600 font-bold px-2" id="analisis-pagina">1</span>
+<span class="text-xs text-gray-400 font-medium px-1">/</span>
+<span class="text-xs text-gray-400 font-medium" id="analisis-total-paginas">1</span>
+</div>
+<button id="analisis-siguiente" class="p-1 rounded hover:bg-secondary/20 text-primary transition-colors" onclick="cambiarPaginaAnalisis(1)" disabled>
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path></svg>
+</button>
+<button id="analisis-ultima" class="p-1 rounded hover:bg-secondary/20 text-primary transition-colors" onclick="cambiarPaginaAnalisis(100)" disabled>
+<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+<script src="js/supabase_client.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/modelos/analisis.js"></script>
+<script src="js/modelos/paciente.js"></script>
+<script src="js/modelos/orden.js"></script>
+<script src="js/logica/comun.js"></script>
+<script src="js/logica/analisis.js"></script>
+<script src="js/logica/registro.js"></script>
+<script src="js/logica/menu_Principal.js"></script>
+<script src="js/logica_negocio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/diagnostico.js"></script>
+
+<!-- ============================================================ -->
+<!-- MODAL FLOTANTE DE CONFIRMACIÓN (guardar orden)             -->
+<!-- ============================================================ -->
+<div id="modal-confirmar" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onclick="if(event.target===this)cerrarModalConfirmar()">
+<div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-900">Verifica los datos</h3>
+<p class="text-sm text-gray-600 mt-1">Verifica que todos los datos estén correctos. ¿Seguro que quieres guardar?</p>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-6">
+<button class="px-6 py-2.5 bg-white border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition-all" onclick="cerrarModalConfirmar()">Cancelar</button>
+<button class="px-6 py-2.5 bg-biomedin-blue text-white rounded-lg font-bold hover:bg-biomedin-blue/90 transition-all" onclick="guardarConfirmado()">Sí, guardar</button>
+</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL VISTA PREVIA DEL RESULTADO (imprimir / descargar)      -->
+<!-- Se abre desde el boton de la impresora del dashboard.       -->
+<!-- ============================================================ -->
+<div id="modal-vista-previa" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-5xl flex flex-col" style="max-height:92vh">
+
+<div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-200">
+<div class="min-w-0">
+<h3 id="vp-titulo" class="text-lg font-bold text-gray-900 truncate">Resultado</h3>
+<p id="vp-datos" class="text-sm text-gray-500 mt-0.5 truncate"></p>
+</div>
+<button class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-all" title="Cerrar" onclick="cerrarVistaPrevia()">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+
+<div class="flex-1 overflow-hidden bg-slate-100 min-h-[420px]">
+<iframe id="vp-iframe" class="w-full h-full" style="min-height:60vh" title="Vista previa del resultado"></iframe>
+</div>
+
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 px-6 py-4 border-t border-slate-200">
+<p class="text-xs text-slate-500">Al imprimir o descargar, la prueba queda marcada como entregada.</p>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-slate-700 font-semibold hover:bg-slate-50 transition-all" onclick="abrirPdfEnPestana()">Abrir en otra pestaña</button>
+<button class="px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-slate-700 font-semibold hover:bg-slate-50 transition-all" onclick="descargarDesdeVistaPrevia()">Descargar PDF</button>
+<button id="vp-btn-imprimir" class="px-5 py-2.5 bg-biomedin-teal text-white rounded-lg font-bold hover:bg-biomedin-teal/90 transition-all inline-flex items-center gap-2" onclick="imprimirDesdeVistaPrevia()">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+Imprimir
+</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MODAL FLOTANTE DE NOTA DIGITAL (al guardar la orden)        -->
+<!-- Nota con: paciente, sexo, fecha nacimiento, pruebas, total, -->
+<!-- estado del pago, tipo de pago, tipo de entrega y telefono.  -->
+<!-- ============================================================ -->
+<div id="modal-nota" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onclick="if(event.target===this)cerrarModalNota()">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-200">
+      <div class="min-w-0">
+        <h3 class="text-lg font-bold text-gray-900">Nota digital</h3>
+        <p id="nota-numero" class="text-sm text-gray-500 mt-0.5"></p>
+      </div>
+      <button type="button" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-all" title="Cerrar" onclick="cerrarModalNota()">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </button>
+    </div>
+    <div class="px-6 py-6">
+      <div id="nota-contenido"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+

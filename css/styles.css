@@ -1,0 +1,146 @@
+/* ============================================================
+   BioMedin - Estilos propios (separados del HTML)
+   Archivo: css/styles.css
+   ============================================================ */
+
+/* ========== Scrollbars con color azul BioMedin ========== */
+/* Chrome / Edge / Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d4189;
+  border: 2px solid #eef2f7;
+  border-radius: 5px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #17356a;
+}
+::-webkit-scrollbar-corner {
+  background: #eef2f7;
+}
+/* Firefox */
+* {
+  scrollbar-color: #1d4189 #eef2f7;
+  scrollbar-width: thin;
+}
+
+/* ========== Avisos flotantes ========== */
+#toast-container { z-index: 60; }
+
+/* ========== Screen toggling ========== */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ========== From Login ========== */
+#screen-login { background-color: #f3f4f5; font-family: 'Inter', sans-serif; }
+#screen-login .login-gradient-border { border-top: 4px solid #40c1ac; }
+
+/* ========== From Dashboard ========== */
+#screen-dashboard { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+#screen-dashboard .biomedin-blue { color: #1e4b9b; }
+#screen-dashboard .bg-biomedin-blue { background-color: #1e4b9b; }
+#screen-dashboard .border-biomedin-blue { border-color: #1e4b9b; }
+#screen-dashboard .biomedin-teal { color: #4dc2c1; }
+#screen-dashboard .bg-biomedin-teal { background-color: #4dc2c1; }
+#screen-dashboard .border-biomedin-teal { border-color: #4dc2c1; }
+#screen-dashboard .nav-active-bg { background-color: rgba(30, 75, 155, 0.08); }
+#screen-dashboard .nav-active-text { color: #1e4b9b; }
+#screen-dashboard .nav-active-border { border-color: rgba(30, 75, 155, 0.2); }
+#screen-dashboard .main-wrapper { display: grid; grid-template-columns: 260px 1fr; height: 100vh; }
+#screen-dashboard .content-area { display: flex; flex-direction: column; overflow-y: auto; }
+
+/* ========== From Registro ========== */
+#screen-registro { font-family: 'Inter', sans-serif; }
+#screen-registro .active-nav-item { background-color: #1a3a8a; color: white; }
+
+/* ========== From Analisis Clinicos ========== */
+#screen-analisis { font-family: 'Inter', sans-serif; }
+
+/* ========== Sidebar colapsable (todos los tamaños) ========== */
+.hamburger {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; cursor: pointer; background: none; border: none;
+  color: #1e4b9b; border-radius: 8px; transition: background-color 0.2s;
+}
+.hamburger:hover { background-color: rgba(30, 75, 155, 0.08); }
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 40;
+}
+.sidebar-overlay.open { display: block; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/*ajuste para pantallas grandes*/
+@media (min-width: 1024px){
+  .hamburger { display: none; }
+  #screen-dashboard .main-wrapper > aside,
+  #screen-registro > div > aside,
+  #screen-analisis >div > aside {
+    position: sticky;
+    top: 0;
+  }
+}
+/*Ajuste para pantallas pequeñas */
+@media (max-width: 1023px) {
+  #screen-dashboard .main-wrapper > aside,
+  #screen-registro > div > aside,
+  #screen-analisis > div > aside {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    z-index: 50;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+  }
+  #screen-dashboard .main-wrapper > aside.open,
+  #screen-registro > div > aside.open,
+  #screen-analisis > div > aside.open {left: 0;}
+
+  /* Dashboard: el contenido ocupa todo el ancho porque la barra lateral es overlay */
+  #screen-dashboard .main-wrapper {
+    grid-template-columns: 1fr;
+  }
+  #screen-dashboard .content-area {
+    min-width: 0;
+  }
+
+  /* Análisis: permitir que la tabla haga scroll horizontal dentro de su contenedor
+     en lugar de estirar toda la pantalla */
+  #screen-analisis main {
+    min-width: 0;
+  }
+
+  /* Más espacio útil para las tablas en móvil */
+  #screen-dashboard main,
+  #screen-analisis main > div {
+    padding: 1rem;
+  }
+
+  /* Encabezados: reducir separaciones para que no se desborden en pantallas angostas */
+  #screen-dashboard header,
+  #screen-analisis header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  #screen-dashboard header > div,
+  #screen-analisis header > div {
+    gap: 0.75rem;
+  }
+
+  /* Ocultar el bloque de usuario en móvil para evitar que empuje el contenido */
+  #screen-dashboard header > div:last-child > div:first-child,
+  #screen-analisis header > div:last-child > div:first-child {
+    display: none;
+  }
+  #screen-dashboard header > div:last-child > div:last-child,
+  #screen-analisis header > div:last-child > div:last-child {
+    padding-left: 0.75rem;
+  }
+}
