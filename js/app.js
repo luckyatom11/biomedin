@@ -1052,6 +1052,19 @@ function pintarPago() {
     $id('saldo-pendiente').textContent = '$' + saldo.toFixed(2);
 }
 
+// Auto-rellenar monto recibido con el total al seleccionar tarjeta (crédito/débito)
+var selTipoPago = $id('tipo-pago');
+if (selTipoPago) {
+    selTipoPago.addEventListener('change', function () {
+        var metodo = this.value;
+        if (metodo === 'T. Crédito' || metodo === 'T. Débito') {
+            var total = ordenActual ? ordenActual.total : 0;
+            $id('monto-recibido').value = total.toFixed(2);
+            pintarPago();
+        }
+    });
+}
+
 // Muestra un aviso flotante en la esquina superior derecha.
 // tipo: 'exito' (verde, se cierra solo) o 'aviso' (rojo, requiere cerrar).
 function mostrarAviso(tipo, mensaje) {
